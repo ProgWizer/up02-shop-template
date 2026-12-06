@@ -11,21 +11,21 @@ using Microsoft.Win32;
 
 namespace Up
 {
-    public partial class ProductWindow : Window
+    public partial class ProductEditPage : Page
     {
         private readonly int? productId;
         private string selectedImage;
         private string originalImage;
-        public ProductWindow(int? id)
+        public ProductEditPage(int? id)
         {
-            if (!Core.IsAdmin) throw new InvalidOperationException("Изменять товары может только администратор.");
+            if (Core.CurrentUser == null || Core.CurrentUser.RoleId != 3) throw new InvalidOperationException("Изменять товары может только администратор.");
             InitializeComponent(); productId = id;
             Title = id.HasValue ? "Редактирование товара" : "Добавление товара";
             CategoryInput.ItemsSource = Core.DB.Categories.AsNoTracking().OrderBy(x => x.Name).ToList(); CategoryInput.SelectedIndex = 0;
             ManufacturerInput.ItemsSource = Core.DB.Manufacturers.AsNoTracking().OrderBy(x => x.Name).ToList(); ManufacturerInput.SelectedIndex = 0;
             SupplierInput.ItemsSource = Core.DB.Suppliers.AsNoTracking().OrderBy(x => x.Name).ToList(); SupplierInput.SelectedIndex = 0;
             UnitInput.ItemsSource = Core.DB.Units.AsNoTracking().OrderBy(x => x.Name).ToList(); UnitInput.SelectedIndex = 0;
-            string preview = Path.Combine(Core.ImagesFolder, "picture.png");
+            string preview = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "picture.png");
             if (id.HasValue)
             {
                 var product = Core.DB.Products.AsNoTracking().FirstOrDefault(x => x.Id == id.Value);
@@ -47,15 +47,16 @@ namespace Up
         private void ImageClick(object sender, RoutedEventArgs e)
         {
             var dialog = new OpenFileDialog { Filter = "Изображения|*.png;*.jpg;*.jpeg;*.bmp", Title = "Фотография товара" };
-            if (dialog.ShowDialog(this) != true) return;
+            if (dialog.ShowDialog() != true) return;
             try { PreviewImage.Source = LoadImage(dialog.FileName); selectedImage = dialog.FileName; }
-            catch (Exception ex) { Core.ShowError(this, new ArgumentException("Не удалось открыть изображение. Выберите другой файл.", ex)); }
+            catch (Exception) { MessageBox.Show("Не удалось открыть изображение. Выберите другой файл.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error); }
         }
         private void SaveClick(object sender, RoutedEventArgs e)
         {
-            if (!Core.IsAdmin) return;
+            if (Core.CurrentUser == null || Core.CurrentUser.RoleId != 3) return;
             string newImagePath = null;
             bool saved = false;
+            Products product = null;
             try
             {
                 decimal price, discount; int quantity;
@@ -70,7 +71,7 @@ namespace Up
                 string article = ArticleInput.Text.Trim();
                 int currentId = productId ?? 0;
                 if (Core.DB.Products.Any(p => p.Article == article && p.Id != currentId)) throw new ArgumentException("Такой артикул уже существует.");
-                var product = productId.HasValue ? Core.DB.Products.Find(productId.Value) : new Products();
+                product = productId.HasValue ? Core.DB.Products.AsNoTracking().FirstOrDefault(p => p.Id == productId.Value) : new Products();
                 if (product == null) throw new InvalidOperationException("Товар уже удален.");
                 product.Article = article; product.Name = NameInput.Text.Trim(); product.Description = DescriptionInput.Text.Trim();
                 product.CategoryId = (int)CategoryInput.SelectedValue; product.ManufacturerId = (int)ManufacturerInput.SelectedValue;
@@ -81,32 +82,34 @@ namespace Up
                     var bitmap = LoadImage(selectedImage);
                     double scale = Math.Min(1, Math.Min(300.0 / bitmap.PixelWidth, 200.0 / bitmap.PixelHeight));
                     var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(new TransformedBitmap(bitmap, new ScaleTransform(scale, scale))));
-                    Directory.CreateDirectory(Core.ImagesFolder); product.ImagePath = "product_" + Guid.NewGuid().ToString("N") + ".png";
-                    newImagePath = Path.Combine(Core.ImagesFolder, product.ImagePath);
+                    Directory.CreateDirectory(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images")); product.ImagePath = "product_" + Guid.NewGuid().ToString("N") + ".png";
+                    newImagePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", product.ImagePath);
                     using (var stream = File.Create(newImagePath)) encoder.Save(stream);
                 }
                 if (!productId.HasValue) Core.DB.Products.Add(product);
+                else Core.DB.Entry(product).State = EntityState.Modified;
                 Core.DB.SaveChanges(); saved = true;
+                Core.DB.Entry(product).State = EntityState.Detached;
                 if (selectedImage != null) RemoveUnusedImage(originalImage);
-                DialogResult = true;
+                NavigationService.Navigate(new ProductsPage());
             }
             catch (Exception ex)
             {
                 if (!saved)
                 {
-                    Core.ResetDB();
+                    if (product != null) Core.DB.Entry(product).State = EntityState.Detached;
                     if (newImagePath != null && File.Exists(newImagePath)) File.Delete(newImagePath);
                 }
-                Core.ShowError(this, ex);
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         internal static void RemoveUnusedImage(string fileName)
         {
             if (string.IsNullOrWhiteSpace(fileName) || fileName.Equals("picture.png", StringComparison.OrdinalIgnoreCase)) return;
             if (Core.DB.Products.Any(p => p.ImagePath == fileName)) return;
-            string path = Path.Combine(Core.ImagesFolder, Path.GetFileName(fileName));
+            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", Path.GetFileName(fileName));
             try { if (File.Exists(path)) File.Delete(path); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
-        private void CancelClick(object sender, RoutedEventArgs e) { Close(); }
+        private void CancelClick(object sender, RoutedEventArgs e) { NavigationService.Navigate(new ProductsPage()); }
     }
 }

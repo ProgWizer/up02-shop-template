@@ -1,6 +1,6 @@
 """Создает seed.sql из исходного ZIP, не изменяя оригинал. Требуется openpyxl."""
 from pathlib import Path
-import sys,zipfile,io,datetime,calendar,hashlib,base64,json
+import sys,zipfile,io,datetime,calendar,json
 import openpyxl
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
@@ -26,9 +26,7 @@ with zipfile.ZipFile(source) as z:
 lines=['SET XACT_ABORT ON;','BEGIN TRANSACTION;',"INSERT Roles VALUES (1,N'Авторизированный клиент'),(2,N'Менеджер'),(3,N'Администратор');"]
 role={'Авторизированный клиент':1,'Менеджер':2,'Администратор':3}
 for u in users:
- salt=hashlib.sha256(('up02-bicycles-'+str(u[2])).encode()).digest()[:16]
- hashed=hashlib.pbkdf2_hmac('sha256',str(u[3]).encode(),salt,100000)
- lines.append('INSERT Users(RoleId,FullName,Login,PasswordHash,PasswordSalt) VALUES ('+','.join([str(role[u[0].strip()]),q(u[1].strip()),q(u[2].strip()),q(base64.b64encode(hashed).decode()),q(base64.b64encode(salt).decode())])+');')
+ lines.append('INSERT Users(RoleId,FullName,Login,Password) VALUES ('+','.join([str(role[u[0].strip()]),q(u[1].strip()),q(u[2].strip()),q(str(u[3]))])+');')
 maps={}
 for table,col in [('Categories',6),('Manufacturers',5),('Suppliers',4),('Units',2)]:
  values=list(dict.fromkeys(str(p[col]).strip() for p in products));maps[table]={v:i+1 for i,v in enumerate(values)}

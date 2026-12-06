@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Windows;
@@ -7,13 +8,13 @@ using System.Windows.Controls;
 
 namespace Up
 {
-    public partial class OrderWindow : Window
+    public partial class OrderEditPage : Page
     {
         private readonly int? orderId;
         private readonly ObservableCollection<OrderItems> lines = new ObservableCollection<OrderItems>();
-        public OrderWindow(int? id)
+        public OrderEditPage(int? id)
         {
-            if (!Core.IsAdmin) throw new InvalidOperationException("Изменять заказы может только администратор.");
+            if (Core.CurrentUser == null || Core.CurrentUser.RoleId != 3) throw new InvalidOperationException("Изменять заказы может только администратор.");
             InitializeComponent(); orderId = id;
             Title = id.HasValue ? "Редактирование заказа №" + id.Value : "Добавление заказа";
             CustomerInput.ItemsSource = Core.DB.Users.AsNoTracking().Where(u => u.RoleId == 1).OrderBy(u => u.FullName).ToList(); CustomerInput.SelectedIndex = 0;
@@ -38,9 +39,9 @@ namespace Up
             var product = ProductInput.SelectedItem as Products;
             int quantity;
             if (product == null || !int.TryParse(QuantityInput.Text, out quantity) || quantity <= 0)
-            { MessageBox.Show(this, "Выберите товар и укажите целое положительное количество.", "Информация"); return; }
+            { MessageBox.Show( "Выберите товар и укажите целое положительное количество.", "Информация"); return; }
             if (lines.Any(i => i.ProductId == product.Id))
-            { MessageBox.Show(this, "Товар уже добавлен. Измените количество в таблице.", "Информация"); return; }
+            { MessageBox.Show( "Товар уже добавлен. Измените количество в таблице.", "Информация"); return; }
             lines.Add(new OrderItems { ProductId = product.Id, Products = product, Quantity = quantity });
         }
         private void RemoveLineClick(object sender, RoutedEventArgs e)
@@ -50,7 +51,9 @@ namespace Up
         }
         private void SaveClick(object sender, RoutedEventArgs e)
         {
-            if (!Core.IsAdmin) return;
+            if (Core.CurrentUser == null || Core.CurrentUser.RoleId != 3) return;
+            Orders order = null;
+            var changedItems = new List<OrderItems>();
             try
             {
                 if (!LinesGrid.CommitEdit(DataGridEditingUnit.Cell, true) || !LinesGrid.CommitEdit(DataGridEditingUnit.Row, true))
@@ -65,26 +68,39 @@ namespace Up
                 // Заголовок заказа и товары сохраняются одной транзакцией.
                 using (var transaction = Core.DB.Database.BeginTransaction())
                 {
-                    var order = orderId.HasValue ? Core.DB.Orders.Find(orderId.Value) : new Orders();
+                    order = orderId.HasValue ? Core.DB.Orders.Find(orderId.Value) : new Orders();
                     if (order == null) throw new InvalidOperationException("Заказ уже удален.");
                     order.CustomerId = (int)CustomerInput.SelectedValue; order.StatusId = (int)StatusInput.SelectedValue; order.PickupPointId = (int)PickupInput.SelectedValue;
                     order.OrderedAt = OrderedInput.SelectedDate.Value; order.DeliveryAt = DeliveryInput.SelectedDate.Value; order.PickupCode = CodeInput.Text.Trim();
                     if (!orderId.HasValue) Core.DB.Orders.Add(order);
                     Core.DB.SaveChanges();
                     var existing = Core.DB.OrderItems.Where(i => i.OrderId == order.Id).ToDictionary(i => i.ProductId);
+                    changedItems.AddRange(existing.Values);
                     foreach (var item in existing.Values.Where(i => !lines.Any(line => line.ProductId == i.ProductId)).ToList()) Core.DB.OrderItems.Remove(item);
                     foreach (var line in lines)
                     {
                         OrderItems item;
                         if (existing.TryGetValue(line.ProductId, out item)) item.Quantity = line.Quantity;
-                        else Core.DB.OrderItems.Add(new OrderItems { OrderId = order.Id, ProductId = line.ProductId, Quantity = line.Quantity });
+                        else
+                        {
+                            item = new OrderItems { OrderId = order.Id, ProductId = line.ProductId, Quantity = line.Quantity };
+                            Core.DB.OrderItems.Add(item);
+                            changedItems.Add(item);
+                        }
                     }
                     Core.DB.SaveChanges(); transaction.Commit();
                 }
-                DialogResult = true;
+                foreach (var item in changedItems) Core.DB.Entry(item).State = EntityState.Detached;
+                Core.DB.Entry(order).State = EntityState.Detached;
+                NavigationService.Navigate(new OrdersPage());
             }
-            catch (Exception ex) { Core.ResetDB(); Core.ShowError(this, ex); }
+            catch (Exception ex)
+            {
+                foreach (var item in changedItems) Core.DB.Entry(item).State = EntityState.Detached;
+                if (order != null) Core.DB.Entry(order).State = EntityState.Detached;
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
-        private void CancelClick(object sender, RoutedEventArgs e) { Close(); }
+        private void CancelClick(object sender, RoutedEventArgs e) { NavigationService.Navigate(new OrdersPage()); }
     }
 }

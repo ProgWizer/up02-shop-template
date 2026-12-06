@@ -18,8 +18,8 @@ namespace Up
         {
             get
             {
-                string path = Path.Combine(Core.ImagesFolder, Path.GetFileName(ImagePath ?? ""));
-                return File.Exists(path) ? path : Path.Combine(Core.ImagesFolder, "picture.png");
+                string path = Path.Combine(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images"), Path.GetFileName(ImagePath ?? ""));
+                return File.Exists(path) ? path : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "picture.png");
             }
         }
     }

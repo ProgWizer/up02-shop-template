@@ -1,10 +1,10 @@
--- Общая схема магазинов. Выполнять в выбранной пустой базе.
+﻿-- Общая схема магазинов. Выполнять в выбранной пустой базе.
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 CREATE TABLE Roles(Id int PRIMARY KEY, Name nvarchar(60) NOT NULL UNIQUE);
 CREATE TABLE Users(Id int IDENTITY PRIMARY KEY, RoleId int NOT NULL REFERENCES Roles(Id),
  FullName nvarchar(200) NOT NULL, Login nvarchar(120) NOT NULL UNIQUE,
- PasswordHash varchar(100) NOT NULL, PasswordSalt varchar(100) NOT NULL);
+ Password nvarchar(100) NOT NULL);
 CREATE TABLE Categories(Id int IDENTITY PRIMARY KEY, Name nvarchar(200) NOT NULL UNIQUE);
 CREATE TABLE Manufacturers(Id int IDENTITY PRIMARY KEY, Name nvarchar(200) NOT NULL UNIQUE);
 CREATE TABLE Suppliers(Id int IDENTITY PRIMARY KEY, Name nvarchar(200) NOT NULL UNIQUE);
