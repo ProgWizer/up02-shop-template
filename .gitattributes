@@ -1,0 +1,10 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.bak binary
+*.sql text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
