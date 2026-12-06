@@ -1,5 +1,8 @@
-﻿using System.IO;
-using System.Text.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
+using System.Web.Script.Serialization;
 namespace Shop.App;
 
 /// <summary>Оформление и параметры выбранного магазина.</summary>
@@ -23,8 +26,7 @@ public sealed class Settings
         if (shop is not ("bicycles" or "toys" or "materials"))
             throw new ArgumentException("Неизвестный магазин.");
         string path = Path.Combine(AppContext.BaseDirectory, "profiles", shop + ".json");
-        return JsonSerializer.Deserialize<Settings>(File.ReadAllText(path),
-            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+        return new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(path))
             ?? throw new InvalidOperationException("Не удалось прочитать настройки магазина.");
     }
 }

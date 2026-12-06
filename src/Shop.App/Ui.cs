@@ -1,18 +1,26 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 namespace Shop.App;
 internal static class Ui
 {
-    public static string Message(Exception ex)=>ex is SqlException sql ? sql.Number switch
+    public static string Message(Exception ex)
+    {
+        while(ex.InnerException!=null && ex is System.Data.Entity.Infrastructure.DbUpdateException or System.Data.Entity.Core.UpdateException or System.Data.Entity.Core.EntityException)
+            ex=ex.InnerException;
+        return ex is SqlException sql ? sql.Number switch
     {
         547=>"Действие нарушает связи данных. Товар, входящий в заказ, удалить нельзя. Проверьте выбранные значения.",
         2601 or 2627=>"Запись с таким артикулом уже существует. Укажите другой артикул.",
         -2 or 53 or 2 or 40=>"Не удалось подключиться к базе данных. Проверьте, что SQL Server запущен и база магазина создана.",
         _=>"Ошибка базы данных. Проверьте подключение к SQL Server и повторите действие."
     } : ex.Message;
+    }
     public static void Error(Window owner,Exception ex)=>MessageBox.Show(owner,Message(ex),"Ошибка",MessageBoxButton.OK,MessageBoxImage.Error);
     public static void Info(Window owner,string message)=>MessageBox.Show(owner,message,"Информация",MessageBoxButton.OK,MessageBoxImage.Information);
     public static Button Button(string text,Action action)
@@ -40,7 +48,7 @@ internal static class Ui
     }
     public static void RemoveUnusedImage(Database database,string? fileName)
     {
-        if(string.IsNullOrWhiteSpace(fileName) || fileName.Equals("picture.png",StringComparison.OrdinalIgnoreCase))return;
+        if(fileName==null || string.IsNullOrWhiteSpace(fileName) || fileName.Equals("picture.png",StringComparison.OrdinalIgnoreCase))return;
         // Удаляем только файл из каталога фотографий, на который больше нет ссылок.
         if(database.ImageInUse(fileName))return;
         string path=Path.Combine(database.Settings.ImageDirectory,Path.GetFileName(fileName));

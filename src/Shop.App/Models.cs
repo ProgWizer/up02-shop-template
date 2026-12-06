@@ -1,13 +1,25 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
 namespace Shop.App;
 
-public sealed record User(int Id, int RoleId, string FullName)
+public sealed class User
 {
+    public int Id { get; }
+    public int RoleId { get; }
+    public string FullName { get; }
+    public User(int id,int roleId,string fullName) { Id=id;RoleId=roleId;FullName=fullName; }
     public bool CanManage => RoleId == 3;
     public bool CanSearch => RoleId is 2 or 3;
     public string RoleName => RoleId switch { 3 => "Администратор", 2 => "Менеджер", _ => "Клиент" };
 }
-public sealed record Lookup(int Id, string Name);
+public sealed class Lookup
+{
+    public int Id { get; }
+    public string Name { get; }
+    public Lookup(int id,string name) { Id=id;Name=name; }
+}
 
 /// <summary>Товар и вычисляемые значения для карточки каталога.</summary>
 public sealed class Product

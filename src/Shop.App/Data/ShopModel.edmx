@@ -1,0 +1,734 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" xmlns:ns1="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" xmlns:ns2="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:ns3="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:ns4="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:ns5="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Version="3.0">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+      <ns1:Schema Namespace="ShopModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008">
+        <ns1:EntityContainer Name="ShopModelStoreContainer">
+          <ns1:EntitySet Name="Categories" EntityType="ShopModel.Store.Categories" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="Manufacturers" EntityType="ShopModel.Store.Manufacturers" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="OrderItems" EntityType="ShopModel.Store.OrderItems" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="Orders" EntityType="ShopModel.Store.Orders" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="OrderStatuses" EntityType="ShopModel.Store.OrderStatuses" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="PickupPoints" EntityType="ShopModel.Store.PickupPoints" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="Products" EntityType="ShopModel.Store.Products" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="Roles" EntityType="ShopModel.Store.Roles" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="Suppliers" EntityType="ShopModel.Store.Suppliers" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="Units" EntityType="ShopModel.Store.Units" ns2:Type="Tables" Schema="dbo" />
+          <ns1:EntitySet Name="Users" EntityType="ShopModel.Store.Users" ns2:Type="Tables" Schema="dbo" />
+          <ns1:AssociationSet Name="FK__OrderItem__Order__5DCAEF64" Association="ShopModel.Store.FK__OrderItem__Order__5DCAEF64">
+            <ns1:End Role="Orders" EntitySet="Orders" />
+            <ns1:End Role="OrderItems" EntitySet="OrderItems" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__OrderItem__Produ__5EBF139D" Association="ShopModel.Store.FK__OrderItem__Produ__5EBF139D">
+            <ns1:End Role="Products" EntitySet="Products" />
+            <ns1:End Role="OrderItems" EntitySet="OrderItems" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Orders__Customer__5812160E" Association="ShopModel.Store.FK__Orders__Customer__5812160E">
+            <ns1:End Role="Users" EntitySet="Users" />
+            <ns1:End Role="Orders" EntitySet="Orders" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Orders__PickupPo__59063A47" Association="ShopModel.Store.FK__Orders__PickupPo__59063A47">
+            <ns1:End Role="PickupPoints" EntitySet="PickupPoints" />
+            <ns1:End Role="Orders" EntitySet="Orders" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Orders__StatusId__59FA5E80" Association="ShopModel.Store.FK__Orders__StatusId__59FA5E80">
+            <ns1:End Role="OrderStatuses" EntitySet="OrderStatuses" />
+            <ns1:End Role="Orders" EntitySet="Orders" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Products__Catego__4AB81AF0" Association="ShopModel.Store.FK__Products__Catego__4AB81AF0">
+            <ns1:End Role="Categories" EntitySet="Categories" />
+            <ns1:End Role="Products" EntitySet="Products" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Products__Manufa__4BAC3F29" Association="ShopModel.Store.FK__Products__Manufa__4BAC3F29">
+            <ns1:End Role="Manufacturers" EntitySet="Manufacturers" />
+            <ns1:End Role="Products" EntitySet="Products" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Products__Suppli__4CA06362" Association="ShopModel.Store.FK__Products__Suppli__4CA06362">
+            <ns1:End Role="Suppliers" EntitySet="Suppliers" />
+            <ns1:End Role="Products" EntitySet="Products" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Products__UnitId__4D94879B" Association="ShopModel.Store.FK__Products__UnitId__4D94879B">
+            <ns1:End Role="Units" EntitySet="Units" />
+            <ns1:End Role="Products" EntitySet="Products" />
+          </ns1:AssociationSet>
+          <ns1:AssociationSet Name="FK__Users__RoleId__3B75D760" Association="ShopModel.Store.FK__Users__RoleId__3B75D760">
+            <ns1:End Role="Roles" EntitySet="Roles" />
+            <ns1:End Role="Users" EntitySet="Users" />
+          </ns1:AssociationSet>
+        </ns1:EntityContainer>
+        <ns1:EntityType Name="Categories">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="200" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="Manufacturers">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="200" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="OrderItems">
+          <ns1:Key>
+            <ns1:PropertyRef Name="OrderId" />
+            <ns1:PropertyRef Name="ProductId" />
+          </ns1:Key>
+          <ns1:Property Name="OrderId" Type="int" Nullable="false" />
+          <ns1:Property Name="ProductId" Type="int" Nullable="false" />
+          <ns1:Property Name="Quantity" Type="int" Nullable="false" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="Orders">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="CustomerId" Type="int" Nullable="false" />
+          <ns1:Property Name="PickupPointId" Type="int" Nullable="false" />
+          <ns1:Property Name="StatusId" Type="int" Nullable="false" />
+          <ns1:Property Name="OrderedAt" Type="date" Nullable="false" />
+          <ns1:Property Name="DeliveryAt" Type="date" Nullable="false" />
+          <ns1:Property Name="PickupCode" Type="nvarchar" Nullable="false" MaxLength="20" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="OrderStatuses">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="60" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="PickupPoints">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="Address" Type="nvarchar" Nullable="false" MaxLength="400" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="Products">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="Article" Type="nvarchar" Nullable="false" MaxLength="40" />
+          <ns1:Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="400" />
+          <ns1:Property Name="Description" Type="nvarchar(max)" Nullable="false" />
+          <ns1:Property Name="CategoryId" Type="int" Nullable="false" />
+          <ns1:Property Name="ManufacturerId" Type="int" Nullable="false" />
+          <ns1:Property Name="SupplierId" Type="int" Nullable="false" />
+          <ns1:Property Name="UnitId" Type="int" Nullable="false" />
+          <ns1:Property Name="Price" Type="decimal" Nullable="false" Precision="12" Scale="2" />
+          <ns1:Property Name="Quantity" Type="int" Nullable="false" />
+          <ns1:Property Name="Discount" Type="decimal" Nullable="false" Precision="5" Scale="2" />
+          <ns1:Property Name="ImagePath" Type="nvarchar" MaxLength="400" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="Roles">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" />
+          <ns1:Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="60" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="Suppliers">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="200" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="Units">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="40" />
+        </ns1:EntityType>
+        <ns1:EntityType Name="Users">
+          <ns1:Key>
+            <ns1:PropertyRef Name="Id" />
+          </ns1:Key>
+          <ns1:Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <ns1:Property Name="RoleId" Type="int" Nullable="false" />
+          <ns1:Property Name="FullName" Type="nvarchar" Nullable="false" MaxLength="200" />
+          <ns1:Property Name="Login" Type="nvarchar" Nullable="false" MaxLength="120" />
+          <ns1:Property Name="PasswordHash" Type="varchar" Nullable="false" MaxLength="100" />
+          <ns1:Property Name="PasswordSalt" Type="varchar" Nullable="false" MaxLength="100" />
+        </ns1:EntityType>
+        <ns1:Association Name="FK__OrderItem__Order__5DCAEF64">
+          <ns1:End Role="Orders" Type="ShopModel.Store.Orders" Multiplicity="1">
+            <ns1:OnDelete Action="Cascade" />
+          </ns1:End>
+          <ns1:End Role="OrderItems" Type="ShopModel.Store.OrderItems" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Orders">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="OrderItems">
+              <ns1:PropertyRef Name="OrderId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__OrderItem__Produ__5EBF139D">
+          <ns1:End Role="Products" Type="ShopModel.Store.Products" Multiplicity="1" />
+          <ns1:End Role="OrderItems" Type="ShopModel.Store.OrderItems" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Products">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="OrderItems">
+              <ns1:PropertyRef Name="ProductId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Orders__Customer__5812160E">
+          <ns1:End Role="Users" Type="ShopModel.Store.Users" Multiplicity="1" />
+          <ns1:End Role="Orders" Type="ShopModel.Store.Orders" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Users">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Orders">
+              <ns1:PropertyRef Name="CustomerId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Orders__PickupPo__59063A47">
+          <ns1:End Role="PickupPoints" Type="ShopModel.Store.PickupPoints" Multiplicity="1" />
+          <ns1:End Role="Orders" Type="ShopModel.Store.Orders" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="PickupPoints">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Orders">
+              <ns1:PropertyRef Name="PickupPointId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Orders__StatusId__59FA5E80">
+          <ns1:End Role="OrderStatuses" Type="ShopModel.Store.OrderStatuses" Multiplicity="1" />
+          <ns1:End Role="Orders" Type="ShopModel.Store.Orders" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="OrderStatuses">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Orders">
+              <ns1:PropertyRef Name="StatusId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Products__Catego__4AB81AF0">
+          <ns1:End Role="Categories" Type="ShopModel.Store.Categories" Multiplicity="1" />
+          <ns1:End Role="Products" Type="ShopModel.Store.Products" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Categories">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Products">
+              <ns1:PropertyRef Name="CategoryId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Products__Manufa__4BAC3F29">
+          <ns1:End Role="Manufacturers" Type="ShopModel.Store.Manufacturers" Multiplicity="1" />
+          <ns1:End Role="Products" Type="ShopModel.Store.Products" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Manufacturers">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Products">
+              <ns1:PropertyRef Name="ManufacturerId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Products__Suppli__4CA06362">
+          <ns1:End Role="Suppliers" Type="ShopModel.Store.Suppliers" Multiplicity="1" />
+          <ns1:End Role="Products" Type="ShopModel.Store.Products" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Suppliers">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Products">
+              <ns1:PropertyRef Name="SupplierId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Products__UnitId__4D94879B">
+          <ns1:End Role="Units" Type="ShopModel.Store.Units" Multiplicity="1" />
+          <ns1:End Role="Products" Type="ShopModel.Store.Products" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Units">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Products">
+              <ns1:PropertyRef Name="UnitId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+        <ns1:Association Name="FK__Users__RoleId__3B75D760">
+          <ns1:End Role="Roles" Type="ShopModel.Store.Roles" Multiplicity="1" />
+          <ns1:End Role="Users" Type="ShopModel.Store.Users" Multiplicity="*" />
+          <ns1:ReferentialConstraint>
+            <ns1:Principal Role="Roles">
+              <ns1:PropertyRef Name="Id" />
+            </ns1:Principal>
+            <ns1:Dependent Role="Users">
+              <ns1:PropertyRef Name="RoleId" />
+            </ns1:Dependent>
+          </ns1:ReferentialConstraint>
+        </ns1:Association>
+      </ns1:Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+      <ns3:Schema Namespace="ShopModel" Alias="Self">
+        <ns3:EntityContainer Name="ShopEntities" ns4:LazyLoadingEnabled="true">
+          <ns3:EntitySet Name="Categories" EntityType="ShopModel.Category" />
+          <ns3:EntitySet Name="Manufacturers" EntityType="ShopModel.Manufacturer" />
+          <ns3:EntitySet Name="OrderItems" EntityType="ShopModel.OrderItem" />
+          <ns3:EntitySet Name="Orders" EntityType="ShopModel.Order" />
+          <ns3:EntitySet Name="OrderStatuses" EntityType="ShopModel.OrderStatus" />
+          <ns3:EntitySet Name="PickupPoints" EntityType="ShopModel.PickupPoint" />
+          <ns3:EntitySet Name="Products" EntityType="ShopModel.Product" />
+          <ns3:EntitySet Name="Roles" EntityType="ShopModel.Role" />
+          <ns3:EntitySet Name="Suppliers" EntityType="ShopModel.Supplier" />
+          <ns3:EntitySet Name="Units" EntityType="ShopModel.Unit" />
+          <ns3:EntitySet Name="Users" EntityType="ShopModel.User" />
+          <ns3:AssociationSet Name="FK__Products__Catego__4AB81AF0" Association="ShopModel.FK__Products__Catego__4AB81AF0">
+            <ns3:End Role="Categories" EntitySet="Categories" />
+            <ns3:End Role="Products" EntitySet="Products" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__Products__Manufa__4BAC3F29" Association="ShopModel.FK__Products__Manufa__4BAC3F29">
+            <ns3:End Role="Manufacturers" EntitySet="Manufacturers" />
+            <ns3:End Role="Products" EntitySet="Products" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__OrderItem__Order__5DCAEF64" Association="ShopModel.FK__OrderItem__Order__5DCAEF64">
+            <ns3:End Role="Orders" EntitySet="Orders" />
+            <ns3:End Role="OrderItems" EntitySet="OrderItems" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__OrderItem__Produ__5EBF139D" Association="ShopModel.FK__OrderItem__Produ__5EBF139D">
+            <ns3:End Role="Products" EntitySet="Products" />
+            <ns3:End Role="OrderItems" EntitySet="OrderItems" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__Orders__Customer__5812160E" Association="ShopModel.FK__Orders__Customer__5812160E">
+            <ns3:End Role="Users" EntitySet="Users" />
+            <ns3:End Role="Orders" EntitySet="Orders" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__Orders__PickupPo__59063A47" Association="ShopModel.FK__Orders__PickupPo__59063A47">
+            <ns3:End Role="PickupPoints" EntitySet="PickupPoints" />
+            <ns3:End Role="Orders" EntitySet="Orders" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__Orders__StatusId__59FA5E80" Association="ShopModel.FK__Orders__StatusId__59FA5E80">
+            <ns3:End Role="OrderStatuses" EntitySet="OrderStatuses" />
+            <ns3:End Role="Orders" EntitySet="Orders" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__Products__Suppli__4CA06362" Association="ShopModel.FK__Products__Suppli__4CA06362">
+            <ns3:End Role="Suppliers" EntitySet="Suppliers" />
+            <ns3:End Role="Products" EntitySet="Products" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__Products__UnitId__4D94879B" Association="ShopModel.FK__Products__UnitId__4D94879B">
+            <ns3:End Role="Units" EntitySet="Units" />
+            <ns3:End Role="Products" EntitySet="Products" />
+          </ns3:AssociationSet>
+          <ns3:AssociationSet Name="FK__Users__RoleId__3B75D760" Association="ShopModel.FK__Users__RoleId__3B75D760">
+            <ns3:End Role="Roles" EntitySet="Roles" />
+            <ns3:End Role="Users" EntitySet="Users" />
+          </ns3:AssociationSet>
+        </ns3:EntityContainer>
+        <ns3:EntityType Name="Category">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="Name" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Products" Relationship="ShopModel.FK__Products__Catego__4AB81AF0" FromRole="Categories" ToRole="Products" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="Manufacturer">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="Name" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Products" Relationship="ShopModel.FK__Products__Manufa__4BAC3F29" FromRole="Manufacturers" ToRole="Products" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="OrderItem">
+          <ns3:Key>
+            <ns3:PropertyRef Name="OrderId" />
+            <ns3:PropertyRef Name="ProductId" />
+          </ns3:Key>
+          <ns3:Property Name="OrderId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="ProductId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="Quantity" Type="Int32" Nullable="false" />
+          <ns3:NavigationProperty Name="Order" Relationship="ShopModel.FK__OrderItem__Order__5DCAEF64" FromRole="OrderItems" ToRole="Orders" />
+          <ns3:NavigationProperty Name="Product" Relationship="ShopModel.FK__OrderItem__Produ__5EBF139D" FromRole="OrderItems" ToRole="Products" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="Order">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="CustomerId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="PickupPointId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="StatusId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="OrderedAt" Type="DateTime" Nullable="false" />
+          <ns3:Property Name="DeliveryAt" Type="DateTime" Nullable="false" />
+          <ns3:Property Name="PickupCode" Type="String" Nullable="false" MaxLength="20" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="OrderItems" Relationship="ShopModel.FK__OrderItem__Order__5DCAEF64" FromRole="Orders" ToRole="OrderItems" />
+          <ns3:NavigationProperty Name="User" Relationship="ShopModel.FK__Orders__Customer__5812160E" FromRole="Orders" ToRole="Users" />
+          <ns3:NavigationProperty Name="PickupPoint" Relationship="ShopModel.FK__Orders__PickupPo__59063A47" FromRole="Orders" ToRole="PickupPoints" />
+          <ns3:NavigationProperty Name="OrderStatus" Relationship="ShopModel.FK__Orders__StatusId__59FA5E80" FromRole="Orders" ToRole="OrderStatuses" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="OrderStatus">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="Name" Type="String" Nullable="false" MaxLength="60" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Orders" Relationship="ShopModel.FK__Orders__StatusId__59FA5E80" FromRole="OrderStatuses" ToRole="Orders" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="PickupPoint">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="Address" Type="String" Nullable="false" MaxLength="400" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Orders" Relationship="ShopModel.FK__Orders__PickupPo__59063A47" FromRole="PickupPoints" ToRole="Orders" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="Product">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="Article" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
+          <ns3:Property Name="Name" Type="String" Nullable="false" MaxLength="400" Unicode="true" FixedLength="false" />
+          <ns3:Property Name="Description" Type="String" Nullable="false" MaxLength="Max" Unicode="true" FixedLength="false" />
+          <ns3:Property Name="CategoryId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="ManufacturerId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="SupplierId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="UnitId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="Price" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <ns3:Property Name="Quantity" Type="Int32" Nullable="false" />
+          <ns3:Property Name="Discount" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+          <ns3:Property Name="ImagePath" Type="String" MaxLength="400" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Category" Relationship="ShopModel.FK__Products__Catego__4AB81AF0" FromRole="Products" ToRole="Categories" />
+          <ns3:NavigationProperty Name="Manufacturer" Relationship="ShopModel.FK__Products__Manufa__4BAC3F29" FromRole="Products" ToRole="Manufacturers" />
+          <ns3:NavigationProperty Name="OrderItems" Relationship="ShopModel.FK__OrderItem__Produ__5EBF139D" FromRole="Products" ToRole="OrderItems" />
+          <ns3:NavigationProperty Name="Supplier" Relationship="ShopModel.FK__Products__Suppli__4CA06362" FromRole="Products" ToRole="Suppliers" />
+          <ns3:NavigationProperty Name="Unit" Relationship="ShopModel.FK__Products__UnitId__4D94879B" FromRole="Products" ToRole="Units" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="Role">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" />
+          <ns3:Property Name="Name" Type="String" Nullable="false" MaxLength="60" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Users" Relationship="ShopModel.FK__Users__RoleId__3B75D760" FromRole="Roles" ToRole="Users" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="Supplier">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="Name" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Products" Relationship="ShopModel.FK__Products__Suppli__4CA06362" FromRole="Suppliers" ToRole="Products" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="Unit">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="Name" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
+          <ns3:NavigationProperty Name="Products" Relationship="ShopModel.FK__Products__UnitId__4D94879B" FromRole="Units" ToRole="Products" />
+        </ns3:EntityType>
+        <ns3:EntityType Name="User">
+          <ns3:Key>
+            <ns3:PropertyRef Name="Id" />
+          </ns3:Key>
+          <ns3:Property Name="Id" Type="Int32" Nullable="false" ns4:StoreGeneratedPattern="Identity" />
+          <ns3:Property Name="RoleId" Type="Int32" Nullable="false" />
+          <ns3:Property Name="FullName" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false" />
+          <ns3:Property Name="Login" Type="String" Nullable="false" MaxLength="120" Unicode="true" FixedLength="false" />
+          <ns3:Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <ns3:Property Name="PasswordSalt" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <ns3:NavigationProperty Name="Orders" Relationship="ShopModel.FK__Orders__Customer__5812160E" FromRole="Users" ToRole="Orders" />
+          <ns3:NavigationProperty Name="Role" Relationship="ShopModel.FK__Users__RoleId__3B75D760" FromRole="Users" ToRole="Roles" />
+        </ns3:EntityType>
+        <ns3:Association Name="FK__Products__Catego__4AB81AF0">
+          <ns3:End Role="Categories" Type="ShopModel.Category" Multiplicity="1" />
+          <ns3:End Role="Products" Type="ShopModel.Product" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Categories">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Products">
+              <ns3:PropertyRef Name="CategoryId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__Products__Manufa__4BAC3F29">
+          <ns3:End Role="Manufacturers" Type="ShopModel.Manufacturer" Multiplicity="1" />
+          <ns3:End Role="Products" Type="ShopModel.Product" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Manufacturers">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Products">
+              <ns3:PropertyRef Name="ManufacturerId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__OrderItem__Order__5DCAEF64">
+          <ns3:End Role="Orders" Type="ShopModel.Order" Multiplicity="1">
+            <ns3:OnDelete Action="Cascade" />
+          </ns3:End>
+          <ns3:End Role="OrderItems" Type="ShopModel.OrderItem" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Orders">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="OrderItems">
+              <ns3:PropertyRef Name="OrderId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__OrderItem__Produ__5EBF139D">
+          <ns3:End Role="Products" Type="ShopModel.Product" Multiplicity="1" />
+          <ns3:End Role="OrderItems" Type="ShopModel.OrderItem" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Products">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="OrderItems">
+              <ns3:PropertyRef Name="ProductId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__Orders__Customer__5812160E">
+          <ns3:End Role="Users" Type="ShopModel.User" Multiplicity="1" />
+          <ns3:End Role="Orders" Type="ShopModel.Order" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Users">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Orders">
+              <ns3:PropertyRef Name="CustomerId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__Orders__PickupPo__59063A47">
+          <ns3:End Role="PickupPoints" Type="ShopModel.PickupPoint" Multiplicity="1" />
+          <ns3:End Role="Orders" Type="ShopModel.Order" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="PickupPoints">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Orders">
+              <ns3:PropertyRef Name="PickupPointId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__Orders__StatusId__59FA5E80">
+          <ns3:End Role="OrderStatuses" Type="ShopModel.OrderStatus" Multiplicity="1" />
+          <ns3:End Role="Orders" Type="ShopModel.Order" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="OrderStatuses">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Orders">
+              <ns3:PropertyRef Name="StatusId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__Products__Suppli__4CA06362">
+          <ns3:End Role="Suppliers" Type="ShopModel.Supplier" Multiplicity="1" />
+          <ns3:End Role="Products" Type="ShopModel.Product" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Suppliers">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Products">
+              <ns3:PropertyRef Name="SupplierId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__Products__UnitId__4D94879B">
+          <ns3:End Role="Units" Type="ShopModel.Unit" Multiplicity="1" />
+          <ns3:End Role="Products" Type="ShopModel.Product" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Units">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Products">
+              <ns3:PropertyRef Name="UnitId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+        <ns3:Association Name="FK__Users__RoleId__3B75D760">
+          <ns3:End Role="Roles" Type="ShopModel.Role" Multiplicity="1" />
+          <ns3:End Role="Users" Type="ShopModel.User" Multiplicity="*" />
+          <ns3:ReferentialConstraint>
+            <ns3:Principal Role="Roles">
+              <ns3:PropertyRef Name="Id" />
+            </ns3:Principal>
+            <ns3:Dependent Role="Users">
+              <ns3:PropertyRef Name="RoleId" />
+            </ns3:Dependent>
+          </ns3:ReferentialConstraint>
+        </ns3:Association>
+      </ns3:Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+      <ns5:Mapping Space="C-S">
+        <ns5:EntityContainerMapping StorageEntityContainer="ShopModelStoreContainer" CdmEntityContainer="ShopEntities">
+          <ns5:EntitySetMapping Name="Categories">
+            <ns5:EntityTypeMapping TypeName="ShopModel.Category">
+              <ns5:MappingFragment StoreEntitySet="Categories">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Name" ColumnName="Name" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="Manufacturers">
+            <ns5:EntityTypeMapping TypeName="ShopModel.Manufacturer">
+              <ns5:MappingFragment StoreEntitySet="Manufacturers">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Name" ColumnName="Name" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="OrderItems">
+            <ns5:EntityTypeMapping TypeName="ShopModel.OrderItem">
+              <ns5:MappingFragment StoreEntitySet="OrderItems">
+                <ns5:ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ns5:ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ns5:ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="Orders">
+            <ns5:EntityTypeMapping TypeName="ShopModel.Order">
+              <ns5:MappingFragment StoreEntitySet="Orders">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ns5:ScalarProperty Name="PickupPointId" ColumnName="PickupPointId" />
+                <ns5:ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ns5:ScalarProperty Name="OrderedAt" ColumnName="OrderedAt" />
+                <ns5:ScalarProperty Name="DeliveryAt" ColumnName="DeliveryAt" />
+                <ns5:ScalarProperty Name="PickupCode" ColumnName="PickupCode" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="OrderStatuses">
+            <ns5:EntityTypeMapping TypeName="ShopModel.OrderStatus">
+              <ns5:MappingFragment StoreEntitySet="OrderStatuses">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Name" ColumnName="Name" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="PickupPoints">
+            <ns5:EntityTypeMapping TypeName="ShopModel.PickupPoint">
+              <ns5:MappingFragment StoreEntitySet="PickupPoints">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Address" ColumnName="Address" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="Products">
+            <ns5:EntityTypeMapping TypeName="ShopModel.Product">
+              <ns5:MappingFragment StoreEntitySet="Products">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Article" ColumnName="Article" />
+                <ns5:ScalarProperty Name="Name" ColumnName="Name" />
+                <ns5:ScalarProperty Name="Description" ColumnName="Description" />
+                <ns5:ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ns5:ScalarProperty Name="ManufacturerId" ColumnName="ManufacturerId" />
+                <ns5:ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ns5:ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ns5:ScalarProperty Name="Price" ColumnName="Price" />
+                <ns5:ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ns5:ScalarProperty Name="Discount" ColumnName="Discount" />
+                <ns5:ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="Roles">
+            <ns5:EntityTypeMapping TypeName="ShopModel.Role">
+              <ns5:MappingFragment StoreEntitySet="Roles">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Name" ColumnName="Name" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="Suppliers">
+            <ns5:EntityTypeMapping TypeName="ShopModel.Supplier">
+              <ns5:MappingFragment StoreEntitySet="Suppliers">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Name" ColumnName="Name" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="Units">
+            <ns5:EntityTypeMapping TypeName="ShopModel.Unit">
+              <ns5:MappingFragment StoreEntitySet="Units">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="Name" ColumnName="Name" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+          <ns5:EntitySetMapping Name="Users">
+            <ns5:EntityTypeMapping TypeName="ShopModel.User">
+              <ns5:MappingFragment StoreEntitySet="Users">
+                <ns5:ScalarProperty Name="Id" ColumnName="Id" />
+                <ns5:ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ns5:ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ns5:ScalarProperty Name="Login" ColumnName="Login" />
+                <ns5:ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ns5:ScalarProperty Name="PasswordSalt" ColumnName="PasswordSalt" />
+              </ns5:MappingFragment>
+            </ns5:EntityTypeMapping>
+          </ns5:EntitySetMapping>
+        </ns5:EntityContainerMapping>
+      </ns5:Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <edmx:Designer>
+    <edmx:Connection>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <edmx:DesignerProperty Name="EnablePluralization" Value="true" />
+        <edmx:DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <edmx:DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <edmx:DesignerProperty Name="UseLegacyProvider" Value="false" />
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Options>
+    <edmx:Diagrams>
+      <edmx:Diagram DiagramId="a79377ef4f234d4a8a32a0ab169adfb8" Name="ShopModel" ZoomLevel="60">
+        <edmx:EntityTypeShape EntityType="ShopModel.Role" Width="2.1" PointX="0.7" PointY="0.7" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.User" Width="2.1" PointX="3.4" PointY="0.7" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.PickupPoint" Width="2.1" PointX="0.7" PointY="3.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.Order" Width="2.1" PointX="3.4" PointY="4.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.OrderStatus" Width="2.1" PointX="0.7" PointY="6" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.OrderItem" Width="2.1" PointX="6.5" PointY="4.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.Product" Width="2.1" PointX="9.5" PointY="3.8" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.Category" Width="2.1" PointX="12.8" PointY="0.7" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.Manufacturer" Width="2.1" PointX="12.8" PointY="3.2" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.Supplier" Width="2.1" PointX="12.8" PointY="5.7" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="ShopModel.Unit" Width="2.1" PointX="12.8" PointY="8.2" IsExpanded="true" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Products__Catego__4AB81AF0" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Products__Manufa__4BAC3F29" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__OrderItem__Order__5DCAEF64" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__OrderItem__Produ__5EBF139D" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Orders__Customer__5812160E" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Orders__PickupPo__59063A47" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Orders__StatusId__59FA5E80" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Products__Suppli__4CA06362" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Products__UnitId__4D94879B" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="ShopModel.FK__Users__RoleId__3B75D760" ManuallyRouted="false" />
+      </edmx:Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
