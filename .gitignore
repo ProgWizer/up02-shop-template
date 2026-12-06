@@ -7,3 +7,4 @@ artifacts/
 *.suo
 local/
 __pycache__/
+Up/packages/

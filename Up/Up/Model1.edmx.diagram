@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="4cb534475dc343999a4dd1060d56ee5a" Name="Diagram1">
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Categories" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.OrderItems" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Orders" Width="1.5" PointX="3" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.PickupPoints" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Roles" Width="1.5" PointX="1.5" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Units" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_BicyclesModel.Users" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Products__Catego__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Products__Manufa__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__OrderItem__Order__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__OrderItem__Produ__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Orders__Customer__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Orders__PickupPo__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Orders__StatusId__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Products__Suppli__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Products__UnitId__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_BicyclesModel.FK__Users__RoleId__3B75D760" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
