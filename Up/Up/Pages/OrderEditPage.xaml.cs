@@ -115,32 +115,44 @@ namespace Up
             {
                 if (!LinesGrid.CommitEdit(DataGridEditingUnit.Cell, true) || !LinesGrid.CommitEdit(DataGridEditingUnit.Row, true))
                 {
-                    throw new ArgumentException("Исправьте количество в таблице товаров.");
+                    MessageBox.Show("Исправьте количество в таблице товаров.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (lines.Count == 0 || lines.Any(i => i.Quantity <= 0))
                 {
-                    throw new ArgumentException("Добавьте хотя бы один товар. Количество должно быть положительным.");
+                    MessageBox.Show("Добавьте хотя бы один товар. Количество должно быть положительным.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (lines.Select(i => i.ProductId).Distinct().Count() != lines.Count)
                 {
-                    throw new ArgumentException("Один товар указан несколько раз.");
+                    MessageBox.Show("Один товар указан несколько раз.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (CustomerInput.SelectedValue == null || PickupInput.SelectedValue == null || StatusInput.SelectedValue == null)
                 {
-                    throw new ArgumentException("Выберите клиента, статус и пункт выдачи.");
+                    MessageBox.Show("Выберите клиента, статус и пункт выдачи.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
-                if (!OrderedInput.SelectedDate.HasValue || !DeliveryInput.SelectedDate.HasValue || DeliveryInput.SelectedDate < OrderedInput.SelectedDate)
+                if (!OrderedInput.SelectedDate.HasValue || !DeliveryInput.SelectedDate.HasValue)
                 {
-                    throw new ArgumentException("Укажите даты. Дата выдачи не может быть раньше даты заказа.");
+                    MessageBox.Show("Укажите дату заказа и дату выдачи.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                if (DeliveryInput.SelectedDate.Value < OrderedInput.SelectedDate.Value)
+                {
+                    MessageBox.Show("Дата выдачи не может быть раньше даты заказа.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (string.IsNullOrWhiteSpace(CodeInput.Text))
                 {
-                    throw new ArgumentException("Укажите код получения.");
+                    MessageBox.Show("Укажите код получения.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 // Заголовок заказа и товары сохраняются одной транзакцией.

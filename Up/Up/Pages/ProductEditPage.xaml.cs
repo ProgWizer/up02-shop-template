@@ -121,34 +121,40 @@ namespace Up
                 int quantity;
                 if (string.IsNullOrWhiteSpace(ArticleInput.Text) || string.IsNullOrWhiteSpace(NameInput.Text))
                 {
-                    throw new ArgumentException("Заполните артикул и наименование.");
+                    MessageBox.Show("Заполните артикул и наименование.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (!decimal.TryParse(PriceInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out price) || price < 0 || price != decimal.Round(price, 2))
                 {
-                    throw new ArgumentException("Цена должна быть неотрицательным числом с точностью до копеек.");
+                    MessageBox.Show("Цена должна быть неотрицательным числом с точностью до копеек.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (!int.TryParse(QuantityInput.Text, out quantity) || quantity < 0)
                 {
-                    throw new ArgumentException("Количество должно быть целым неотрицательным числом.");
+                    MessageBox.Show("Количество должно быть целым неотрицательным числом.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (!decimal.TryParse(DiscountInput.Text, out discount) || discount < 0 || discount > 100 || discount != decimal.Round(discount, 2))
                 {
-                    throw new ArgumentException("Скидка должна быть от 0 до 100 %, не более двух знаков после запятой.");
+                    MessageBox.Show("Скидка должна быть от 0 до 100 %, не более двух знаков после запятой.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (CategoryInput.SelectedValue == null || ManufacturerInput.SelectedValue == null || SupplierInput.SelectedValue == null || UnitInput.SelectedValue == null)
                 {
-                    throw new ArgumentException("Выберите значения из всех справочников.");
+                    MessageBox.Show("Выберите значения из всех справочников.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 string article = ArticleInput.Text.Trim();
                 int currentId = productId ?? 0;
                 if (Core.DB.Products.Any(p => p.Article == article && p.Id != currentId))
                 {
-                    throw new ArgumentException("Такой артикул уже существует.");
+                    MessageBox.Show("Такой артикул уже существует.", "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
 
                 if (productId.HasValue)
