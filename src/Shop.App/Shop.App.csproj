@@ -14,9 +14,9 @@
  <PropertyGroup Condition="'$(Configuration)'=='Debug'"><DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><Optimize>false</Optimize><OutputPath>bin\Debug\</OutputPath><DefineConstants>DEBUG;TRACE</DefineConstants></PropertyGroup>
  <PropertyGroup Condition="'$(Configuration)'=='Release'"><DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\Release\</OutputPath><DefineConstants>TRACE</DefineConstants></PropertyGroup>
  <ItemGroup>
-  <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Data"/><Reference Include="System.Configuration"/>
-  <Reference Include="System.Xml"/><Reference Include="System.Xml.Linq"/><Reference Include="System.Web.Extensions"/><Reference Include="System.ComponentModel.DataAnnotations"/>
-  <Reference Include="Microsoft.CSharp"/><Reference Include="WindowsBase"/><Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/><Reference Include="System.Xaml"/>
+  <Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Data" /><Reference Include="System.Configuration" />
+  <Reference Include="System.Xml" /><Reference Include="System.Xml.Linq" /><Reference Include="System.Web.Extensions" /><Reference Include="System.ComponentModel.DataAnnotations" />
+  <Reference Include="Microsoft.CSharp" /><Reference Include="WindowsBase" /><Reference Include="PresentationCore" /><Reference Include="PresentationFramework" /><Reference Include="System.Xaml" />
   <PackageReference Include="EntityFramework" Version="6.5.2" />
  </ItemGroup>
  <ItemGroup>
@@ -24,6 +24,11 @@
   <Page Include="MainWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
   <Page Include="Styles.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
   <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+  <Compile Include="Data\ShopModel.Designer.cs">
+    <DesignTime>True</DesignTime>
+    <AutoGen>True</AutoGen>
+    <DependentUpon>ShopModel.edmx</DependentUpon>
+  </Compile>
   <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon></Compile>
   <Compile Include="Database.cs" />
   <Compile Include="Models.cs" />
@@ -53,6 +58,9 @@
   <Compile Include="Data\Supplier.cs"><AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>ShopModel.tt</DependentUpon></Compile>
   <Compile Include="Data\Unit.cs"><AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>ShopModel.tt</DependentUpon></Compile>
   <Compile Include="Data\User.cs"><AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>ShopModel.tt</DependentUpon></Compile>
+ </ItemGroup>
+ <ItemGroup>
+   <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
  </ItemGroup>
  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
