@@ -1,7 +1,0 @@
-Обработано 680 страниц для базы данных "UP02_Bicycles", файл "UP02_Bicycles" для файла 1.
-Обработано 1 страниц для базы данных "UP02_Bicycles", файл "UP02_Bicycles_log" для файла 1.
-BACKUP DATABASE успешно обработал 681 страниц за 0.166 секунд (32.011 MБ/сек).
-Резервный набор данных для файла 1 правильный.
-BackupFile
-----------
-C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Backup\UP02_Bicycles_20261206_193635.bak

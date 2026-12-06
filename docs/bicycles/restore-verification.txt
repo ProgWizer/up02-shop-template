@@ -1,6 +1,0 @@
-Обработано 680 страниц для базы данных "UP02_RestoreCheck_eb19f6674b014daea019def0472e98a4", файл "UP02_Bicycles" для файла 1.
-Обработано 1 страниц для базы данных "UP02_RestoreCheck_eb19f6674b014daea019def0472e98a4", файл "UP02_Bicycles_log" для файла 1.
-RESTORE DATABASE успешно обработал 681 страниц за 0.124 секунд (42.854 MБ/сек).
-Result
-------
-PASS: full restore into unique temporary database, row counts, CHECKDB; temporary database removed
