@@ -30,7 +30,7 @@ namespace Up
                 Title = "Добавление заказа";
             }
 
-            CustomerInput.ItemsSource = Core.DB.Users.AsNoTracking().Where(u => u.RoleId == 1).OrderBy(u => u.FullName).ToList();
+            CustomerInput.ItemsSource = Core.DB.Users.AsNoTracking().OrderBy(u => u.FullName).ToList();
             CustomerInput.SelectedIndex = 0;
             StatusInput.ItemsSource = Core.DB.OrderStatuses.AsNoTracking().OrderBy(x => x.Id).ToList();
             StatusInput.SelectedIndex = 0;
