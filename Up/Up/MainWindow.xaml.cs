@@ -11,6 +11,7 @@ namespace Up
             InitializeComponent();
             MainFrame.Navigate(new LoginPage());
         }
+
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             MainFrame.RemoveBackEntry();

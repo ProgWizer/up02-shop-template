@@ -13,9 +13,14 @@ namespace Up
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ru-RU");
             string icon = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "icon.ico");
-            if (File.Exists(icon)) Resources["ShopIcon"] = BitmapFrame.Create(new Uri(icon));
+            if (File.Exists(icon))
+            {
+                Resources["ShopIcon"] = BitmapFrame.Create(new Uri(icon));
+            }
+
             base.OnStartup(e);
         }
+
         protected override void OnExit(ExitEventArgs e)
         {
             Core.DB.Dispose();

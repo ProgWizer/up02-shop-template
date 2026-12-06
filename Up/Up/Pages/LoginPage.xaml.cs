@@ -15,8 +15,12 @@ namespace Up
             InitializeComponent();
             CompanyTitle.Text = "ВелосипедДрайв";
             string logo = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "icon.png");
-            if (File.Exists(logo)) LoginLogo.Source = new BitmapImage(new Uri(logo));
+            if (File.Exists(logo))
+            {
+                LoginLogo.Source = new BitmapImage(new Uri(logo));
+            }
         }
+
         private void LoginClick(object sender, RoutedEventArgs e)
         {
             string login = LoginInput.Text.Trim();
@@ -26,6 +30,7 @@ namespace Up
                 LoginError.Text = "Введите логин и пароль.";
                 return;
             }
+
             try
             {
                 var user = Core.DB.Users.AsNoTracking().FirstOrDefault(u => u.Login == login);
@@ -35,6 +40,7 @@ namespace Up
                     PasswordInput.Clear();
                     return;
                 }
+
                 Core.CurrentUser = user;
                 PasswordInput.Clear();
                 NavigationService.Navigate(new ProductsPage());
@@ -44,6 +50,7 @@ namespace Up
                 MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
         private void GuestClick(object sender, RoutedEventArgs e)
         {
             Core.CurrentUser = null;
