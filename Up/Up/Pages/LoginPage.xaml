@@ -2,8 +2,8 @@
    <Grid.ColumnDefinitions><ColumnDefinition Width="0.85*"/><ColumnDefinition Width="1.15*"/></Grid.ColumnDefinitions>
    <Border Background="{DynamicResource SecondaryBrush}" Padding="48"><StackPanel VerticalAlignment="Center">
     <Image x:Name="LoginLogo" Width="130" Height="130" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,24"/>
-    <TextBlock x:Name="CompanyTitle" Foreground="White" FontSize="35" FontWeight="Bold" TextWrapping="Wrap"/>
-    <TextBlock Text="Каталог товаров и управление заказами" Foreground="White" FontSize="19" TextWrapping="Wrap" Margin="0,20,0,0"/>
+    <TextBlock x:Name="CompanyTitle" Foreground="Black" FontSize="35" FontWeight="Bold" TextWrapping="Wrap"/>
+    <TextBlock Text="Каталог товаров и управление заказами" Foreground="Black" FontSize="19" TextWrapping="Wrap" Margin="0,20,0,0"/>
    </StackPanel></Border>
    <StackPanel Grid.Column="1" Width="350" VerticalAlignment="Center">
     <TextBlock Text="Вход в магазин" FontSize="29" FontWeight="Bold" Margin="0,0,0,12"/>
@@ -11,7 +11,7 @@
     <TextBlock Text="Логин" Margin="0,0,0,6"/><TextBox x:Name="LoginInput" AutomationProperties.Name="Логин" Margin="0,0,0,18"/>
     <TextBlock Text="Пароль" Margin="0,0,0,6"/><PasswordBox x:Name="PasswordInput" AutomationProperties.Name="Пароль" Margin="0,0,0,24"/>
     <Button Content="Войти" Click="LoginClick" IsDefault="True" Margin="0,0,0,12"/>
-    <Button Content="Продолжить как гость" Click="GuestClick" Background="#EEE9F5" Foreground="#4B0082" Margin="0"/>
+    <Button Content="Продолжить как гость" Click="GuestClick" Background="#F5DEB3" Foreground="Black" Margin="0"/>
     <TextBlock x:Name="LoginError" Foreground="#B42318" TextWrapping="Wrap" Margin="0,16,0,0"/>
    </StackPanel>
   </Grid>

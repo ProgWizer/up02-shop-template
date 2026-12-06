@@ -1,10 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+﻿<?xml version='1.0' encoding='UTF-8'?>
 <edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Version="3.0">
   <!-- EF Runtime content -->
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Namespace="Хранилище UP02_BicyclesModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self">
+      <Schema xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Namespace="Хранилище UP02_ToysModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self">
         <EntityType Name="Categories">
           <Key>
             <PropertyRef Name="Id"/>
@@ -223,7 +223,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище UP02_BicyclesModelContainer">
+        <EntityContainer Name="Хранилище UP02_ToysModelContainer">
           <EntitySet Name="Categories" EntityType="Self.Categories" Schema="dbo" store:Type="Tables"/>
           <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" Schema="dbo" store:Type="Tables"/>
           <EntitySet Name="OrderItems" EntityType="Self.OrderItems" Schema="dbo" store:Type="Tables"/>
@@ -280,7 +280,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm" Namespace="UP02_BicyclesModel" Alias="Self" annotation:UseStrongSpatialTypes="false">
+      <Schema xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm" Namespace="UP02_ToysModel" Alias="Self" annotation:UseStrongSpatialTypes="false">
         <EntityType Name="Categories">
           <Key>
             <PropertyRef Name="Id"/>
@@ -519,7 +519,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="UP02_BicyclesEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="UP02_ToysEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Categories" EntityType="Self.Categories"/>
           <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers"/>
           <EntitySet Name="OrderItems" EntityType="Self.OrderItems"/>
@@ -577,9 +577,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
-        <EntityContainerMapping StorageEntityContainer="Хранилище UP02_BicyclesModelContainer" CdmEntityContainer="UP02_BicyclesEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище UP02_ToysModelContainer" CdmEntityContainer="UP02_ToysEntities">
           <EntitySetMapping Name="Categories">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Categories">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Categories">
               <MappingFragment StoreEntitySet="Categories">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Name" ColumnName="Name"/>
@@ -587,7 +587,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Manufacturers">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Manufacturers">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Manufacturers">
               <MappingFragment StoreEntitySet="Manufacturers">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Name" ColumnName="Name"/>
@@ -595,7 +595,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderItems">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.OrderItems">
+            <EntityTypeMapping TypeName="UP02_ToysModel.OrderItems">
               <MappingFragment StoreEntitySet="OrderItems">
                 <ScalarProperty Name="OrderId" ColumnName="OrderId"/>
                 <ScalarProperty Name="ProductId" ColumnName="ProductId"/>
@@ -604,7 +604,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Orders">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Orders">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Orders">
               <MappingFragment StoreEntitySet="Orders">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId"/>
@@ -617,7 +617,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderStatuses">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.OrderStatuses">
+            <EntityTypeMapping TypeName="UP02_ToysModel.OrderStatuses">
               <MappingFragment StoreEntitySet="OrderStatuses">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Name" ColumnName="Name"/>
@@ -625,7 +625,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PickupPoints">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.PickupPoints">
+            <EntityTypeMapping TypeName="UP02_ToysModel.PickupPoints">
               <MappingFragment StoreEntitySet="PickupPoints">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Address" ColumnName="Address"/>
@@ -633,7 +633,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Products">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Products">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Products">
               <MappingFragment StoreEntitySet="Products">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Article" ColumnName="Article"/>
@@ -651,7 +651,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Roles">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Roles">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Roles">
               <MappingFragment StoreEntitySet="Roles">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Name" ColumnName="Name"/>
@@ -659,7 +659,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Suppliers">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Suppliers">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Suppliers">
               <MappingFragment StoreEntitySet="Suppliers">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Name" ColumnName="Name"/>
@@ -667,7 +667,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Units">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Units">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Units">
               <MappingFragment StoreEntitySet="Units">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="Name" ColumnName="Name"/>
@@ -675,7 +675,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Users">
-            <EntityTypeMapping TypeName="UP02_BicyclesModel.Users">
+            <EntityTypeMapping TypeName="UP02_ToysModel.Users">
               <MappingFragment StoreEntitySet="Users">
                 <ScalarProperty Name="Id" ColumnName="Id"/>
                 <ScalarProperty Name="RoleId" ColumnName="RoleId"/>

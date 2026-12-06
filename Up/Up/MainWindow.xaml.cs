@@ -15,7 +15,7 @@ namespace Up
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             MainFrame.RemoveBackEntry();
-            Title = "ВелосипедДрайв — " + ((Page)e.Content).Title;
+            Title = "МирИгрушек — " + ((Page)e.Content).Title;
         }
     }
 }

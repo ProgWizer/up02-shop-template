@@ -13,7 +13,7 @@ namespace Up
         public LoginPage()
         {
             InitializeComponent();
-            CompanyTitle.Text = "ВелосипедДрайв";
+            CompanyTitle.Text = "МирИгрушек";
             string logo = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "icon.png");
             if (File.Exists(logo))
             {

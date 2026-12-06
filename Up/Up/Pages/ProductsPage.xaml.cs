@@ -56,13 +56,9 @@ namespace Up
                 AdminButtons.Visibility = Visibility.Collapsed;
             }
 
-            FilterInput.ItemsSource = new[]
-            {
-                "Все диапазоны",
-                "0–11,99 %",
-                "12–18,99 %",
-                "19 % и более"
-            };
+            var filterNames = Core.DB.Suppliers.AsNoTracking().OrderBy(x => x.Name).Select(x => x.Name).ToList();
+            filterNames.Insert(0, "Все поставщики");
+            FilterInput.ItemsSource = filterNames;
             FilterInput.SelectedIndex = 0;
             SortInput.SelectedIndex = 0;
             ready = true;
@@ -87,19 +83,10 @@ namespace Up
                         products = products.Where(p => string.Join(" ", p.Article, p.Name, p.Description, p.Categories.Name, p.Manufacturers.Name, p.Suppliers.Name, p.Units.Name, p.ImagePath).IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
                     }
 
-                    if (FilterInput.SelectedIndex == 1)
+                    if (FilterInput.SelectedIndex > 0)
                     {
-                        products = products.Where(p => p.Discount < 12).ToList();
-                    }
-
-                    if (FilterInput.SelectedIndex == 2)
-                    {
-                        products = products.Where(p => p.Discount >= 12 && p.Discount < 19).ToList();
-                    }
-
-                    if (FilterInput.SelectedIndex == 3)
-                    {
-                        products = products.Where(p => p.Discount >= 19).ToList();
+                        string filterName = FilterInput.SelectedItem.ToString();
+                        products = products.Where(p => p.Suppliers.Name == filterName).ToList();
                     }
 
                     switch (SortInput.SelectedIndex)
@@ -115,12 +102,6 @@ namespace Up
                             break;
                         case 4:
                             products = products.OrderByDescending(p => p.Price).ToList();
-                            break;
-                        case 5:
-                            products = products.OrderBy(p => p.Discount).ToList();
-                            break;
-                        case 6:
-                            products = products.OrderByDescending(p => p.Discount).ToList();
                             break;
                     }
                 }

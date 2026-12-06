@@ -59,13 +59,13 @@ namespace Up
             {
                 if (Quantity == 0)
                 {
-                    return "#D3D3D3";
+                    return "#ADD8E6";
                 }
                 else
                 {
-                    if (Discount > 15)
+                    if (Discount > 17)
                     {
-                        return "#483D8B";
+                        return "#FFDEAD";
                     }
                     else
                     {
@@ -79,9 +79,9 @@ namespace Up
         {
             get
             {
-                if (Quantity > 0 && Discount > 15)
+                if (Quantity > 0 && Discount > 17)
                 {
-                    return "White";
+                    return "#171321";
                 }
                 else
                 {
