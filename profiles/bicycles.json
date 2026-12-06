@@ -1,0 +1,13 @@
+{
+  "shop": "bicycles",
+  "companyName": "ВелосипедДрайв",
+  "database": "UP02_Bicycles",
+  "fontFamily": "Arial",
+  "background": "#FFFFFF",
+  "secondaryBackground": "#6A5ACD",
+  "accent": "#4B0082",
+  "discountBackground": "#483D8B",
+  "discountThreshold": 15,
+  "filterBy": "discount",
+  "imagesFolder": "images/bicycles"
+}

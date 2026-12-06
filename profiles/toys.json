@@ -1,0 +1,13 @@
+{
+  "shop": "toys",
+  "companyName": "МирИгрушек",
+  "database": "UP02_Toys",
+  "fontFamily": "Arial",
+  "background": "#FFFFFF",
+  "secondaryBackground": "#F5DEB3",
+  "accent": "#DEB887",
+  "discountBackground": "#FFDEAD",
+  "discountThreshold": 17,
+  "filterBy": "supplier",
+  "imagesFolder": "images/toys"
+}
