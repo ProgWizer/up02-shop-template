@@ -64,3 +64,5 @@ WPF .NET Framework 4.7.2, Entity Framework 6.2. База SQL Server: `UP02_Bicyc
 `db/schema.sql` и `db/bicycles/seed.sql` содержат актуальную структуру и начальные данные.
 
 В исходном заказе №7 указана несуществующая дата `30.02.2023`. Для импорта принято `28.02.2023`; исходные файлы задания не изменялись.
+
+Готовая сборка для запуска без Visual Studio находится в release/Up.exe. Рядом обязательны Up.exe.config, обе DLL Entity Framework и каталог Images. Нужны .NET Framework 4.7.2 и доступ к SQL Server с базой UP02_Bicycles.
