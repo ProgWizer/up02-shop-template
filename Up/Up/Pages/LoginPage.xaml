@@ -11,7 +11,7 @@
     <TextBlock Text="Логин" Margin="0,0,0,6"/><TextBox x:Name="LoginInput" AutomationProperties.Name="Логин" Margin="0,0,0,18"/>
     <TextBlock Text="Пароль" Margin="0,0,0,6"/><PasswordBox x:Name="PasswordInput" AutomationProperties.Name="Пароль" Margin="0,0,0,24"/>
     <Button Content="Войти" Click="LoginClick" IsDefault="True" Margin="0,0,0,12"/>
-    <Button Content="Продолжить как гость" Click="GuestClick" Background="#F5DEB3" Foreground="Black" Margin="0"/>
+    <Button Content="Продолжить как гость" Click="GuestClick" Background="#DAA520" Foreground="Black" Margin="0"/>
     <TextBlock x:Name="LoginError" Foreground="#B42318" TextWrapping="Wrap" Margin="0,16,0,0"/>
    </StackPanel>
   </Grid>

@@ -56,8 +56,10 @@ namespace Up
                 AdminButtons.Visibility = Visibility.Collapsed;
             }
 
-            var filterNames = Core.DB.Suppliers.AsNoTracking().OrderBy(x => x.Name).Select(x => x.Name).ToList();
-            filterNames.Insert(0, "Все поставщики");
+
+
+            var filterNames = Core.DB.Manufacturers.AsNoTracking().OrderBy(x => x.Name).Select(x => x.Name).ToList();
+            filterNames.Insert(0, "Все производители");
             FilterInput.ItemsSource = filterNames;
             FilterInput.SelectedIndex = 0;
             SortInput.SelectedIndex = 0;
@@ -86,7 +88,7 @@ namespace Up
                     if (FilterInput.SelectedIndex > 0)
                     {
                         string filterName = FilterInput.SelectedItem.ToString();
-                        products = products.Where(p => p.Suppliers.Name == filterName).ToList();
+                        products = products.Where(p => p.Manufacturers.Name == filterName).ToList();
                     }
 
                     switch (SortInput.SelectedIndex)
@@ -102,6 +104,12 @@ namespace Up
                             break;
                         case 4:
                             products = products.OrderByDescending(p => p.Price).ToList();
+                            break;
+                        case 5:
+                            products = products.OrderBy(p => p.Discount).ToList();
+                            break;
+                        case 6:
+                            products = products.OrderByDescending(p => p.Discount).ToList();
                             break;
                     }
                 }

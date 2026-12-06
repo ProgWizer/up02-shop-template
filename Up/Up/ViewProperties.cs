@@ -63,9 +63,9 @@ namespace Up
                 }
                 else
                 {
-                    if (Discount > 17)
+                    if (Discount > 12)
                     {
-                        return "#FFDEAD";
+                        return "#F4A460";
                     }
                     else
                     {
@@ -79,7 +79,7 @@ namespace Up
         {
             get
             {
-                if (Quantity > 0 && Discount > 17)
+                if (Quantity > 0 && Discount > 12)
                 {
                     return "#171321";
                 }
