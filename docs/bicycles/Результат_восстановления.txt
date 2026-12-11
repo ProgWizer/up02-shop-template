@@ -1,0 +1,15 @@
+﻿Обработано 832 страниц для базы данных "UP02_Bicycles", файл "UP02_Bicycles" для файла 1.
+
+Обработано 1 страниц для базы данных "UP02_Bicycles", файл "UP02_Bicycles_log" для файла 1.
+
+BACKUP DATABASE успешно обработал 833 страниц за 0.134 секунд (48.518 MБ/сек).
+
+Резервный набор данных для файла 1 правильный.
+Обработано 832 страниц для базы данных "UP02_DocsCheck_d832e48a848a4a0eb21a58457d013c4c", файл "UP02_Bicycles" для файла 1.
+
+Обработано 1 страниц для базы данных "UP02_DocsCheck_d832e48a848a4a0eb21a58457d013c4c", файл "UP02_Bicycles_log" для файла 1.
+
+RESTORE DATABASE успешно обработал 833 страниц за 0.084 секунд (77.398 MБ/сек).
+PASS: all 11 application tables match in both directions; saved diagrams match by SHA256; restored database passes CHECKDB.
+
+SHA256 BAK: 24C21E8D7BF092DFAB60C7DCAF543AD00E3DA7C0B0C8F6D1C29D46BB99BC85B9

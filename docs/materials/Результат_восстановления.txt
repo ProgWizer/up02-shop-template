@@ -1,0 +1,15 @@
+﻿Обработано 808 страниц для базы данных "UP02_Materials", файл "UP02_Materials" для файла 1.
+
+Обработано 1 страниц для базы данных "UP02_Materials", файл "UP02_Materials_log" для файла 1.
+
+BACKUP DATABASE успешно обработал 809 страниц за 0.129 секунд (48.945 MБ/сек).
+
+Резервный набор данных для файла 1 правильный.
+Обработано 808 страниц для базы данных "UP02_DocsCheck_efc08595dcca4bfaa73d01cb75734932", файл "UP02_Materials" для файла 1.
+
+Обработано 1 страниц для базы данных "UP02_DocsCheck_efc08595dcca4bfaa73d01cb75734932", файл "UP02_Materials_log" для файла 1.
+
+RESTORE DATABASE успешно обработал 809 страниц за 0.083 секунд (76.071 MБ/сек).
+PASS: all 11 application tables match in both directions; saved diagrams match by SHA256; restored database passes CHECKDB.
+
+SHA256 BAK: 96104704DBD11BAF804C6A109521159CACDB16BC75BB93D3697C195649222FE5
