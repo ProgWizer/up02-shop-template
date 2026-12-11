@@ -1,0 +1,537 @@
+{
+  "columns": [
+    {
+      "table": "Categories",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Categories",
+      "name": "Name",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 400,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Manufacturers",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Manufacturers",
+      "name": "Name",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 400,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "OrderItems",
+      "name": "OrderId",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "OrderItems",
+      "name": "ProductId",
+      "ordinal": 2,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "OrderItems",
+      "name": "Quantity",
+      "ordinal": 3,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Orders",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Orders",
+      "name": "CustomerId",
+      "ordinal": 2,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Orders",
+      "name": "PickupPointId",
+      "ordinal": 3,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Orders",
+      "name": "StatusId",
+      "ordinal": 4,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Orders",
+      "name": "OrderedAt",
+      "ordinal": 5,
+      "type": "date",
+      "length": 3,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Orders",
+      "name": "DeliveryAt",
+      "ordinal": 6,
+      "type": "date",
+      "length": 3,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Orders",
+      "name": "PickupCode",
+      "ordinal": 7,
+      "type": "nvarchar",
+      "length": 40,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "OrderStatuses",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "OrderStatuses",
+      "name": "Name",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 120,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "PickupPoints",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "PickupPoints",
+      "name": "Address",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 800,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Products",
+      "name": "Article",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 80,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "Name",
+      "ordinal": 3,
+      "type": "nvarchar",
+      "length": 800,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "Description",
+      "ordinal": 4,
+      "type": "nvarchar",
+      "length": -1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "CategoryId",
+      "ordinal": 5,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "ManufacturerId",
+      "ordinal": 6,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "SupplierId",
+      "ordinal": 7,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "UnitId",
+      "ordinal": 8,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "Price",
+      "ordinal": 9,
+      "type": "decimal",
+      "length": 9,
+      "precision": 12,
+      "scale": 2,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "Quantity",
+      "ordinal": 10,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "Discount",
+      "ordinal": 11,
+      "type": "decimal",
+      "length": 5,
+      "precision": 5,
+      "scale": 2,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Products",
+      "name": "ImagePath",
+      "ordinal": 12,
+      "type": "nvarchar",
+      "length": 800,
+      "precision": 0,
+      "scale": 0,
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "table": "Roles",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Roles",
+      "name": "Name",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 120,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Suppliers",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Suppliers",
+      "name": "Name",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 400,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Units",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Units",
+      "name": "Name",
+      "ordinal": 2,
+      "type": "nvarchar",
+      "length": 80,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Users",
+      "name": "Id",
+      "ordinal": 1,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "table": "Users",
+      "name": "RoleId",
+      "ordinal": 2,
+      "type": "int",
+      "length": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Users",
+      "name": "FullName",
+      "ordinal": 3,
+      "type": "nvarchar",
+      "length": 400,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Users",
+      "name": "Login",
+      "ordinal": 4,
+      "type": "nvarchar",
+      "length": 240,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "table": "Users",
+      "name": "Password",
+      "ordinal": 7,
+      "type": "nvarchar",
+      "length": 200,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "relations": [
+    {
+      "name": "FK__OrderItem__Order__5DCAEF64",
+      "child": "OrderItems",
+      "child_column": "OrderId",
+      "parent": "Orders",
+      "parent_column": "Id",
+      "on_delete": "CASCADE"
+    },
+    {
+      "name": "FK__OrderItem__Produ__5EBF139D",
+      "child": "OrderItems",
+      "child_column": "ProductId",
+      "parent": "Products",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Orders__Customer__5812160E",
+      "child": "Orders",
+      "child_column": "CustomerId",
+      "parent": "Users",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Orders__PickupPo__59063A47",
+      "child": "Orders",
+      "child_column": "PickupPointId",
+      "parent": "PickupPoints",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Orders__StatusId__59FA5E80",
+      "child": "Orders",
+      "child_column": "StatusId",
+      "parent": "OrderStatuses",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Products__Catego__4AB81AF0",
+      "child": "Products",
+      "child_column": "CategoryId",
+      "parent": "Categories",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Products__Manufa__4BAC3F29",
+      "child": "Products",
+      "child_column": "ManufacturerId",
+      "parent": "Manufacturers",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Products__Suppli__4CA06362",
+      "child": "Products",
+      "child_column": "SupplierId",
+      "parent": "Suppliers",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Products__UnitId__4D94879B",
+      "child": "Products",
+      "child_column": "UnitId",
+      "parent": "Units",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    },
+    {
+      "name": "FK__Users__RoleId__3B75D760",
+      "child": "Users",
+      "child_column": "RoleId",
+      "parent": "Roles",
+      "parent_column": "Id",
+      "on_delete": "NO_ACTION"
+    }
+  ]
+}
