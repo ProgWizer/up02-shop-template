@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Data.Entity;
-using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media.Imaging;
 
 namespace Up
 {
@@ -15,12 +14,14 @@ namespace Up
         public ProductsPage()
         {
             InitializeComponent();
-            string logo = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "icon.png");
-            if (File.Exists(logo))
-            {
-                HeaderLogo.Source = new BitmapImage(new Uri(logo));
-            }
+            LoadUser();
+            LoadFilters();
+            ready = true;
+            RefreshProducts();
+        }
 
+        private void LoadUser()
+        {
             if (Core.CurrentUser == null)
             {
                 UserName.Text = "Гость";
@@ -56,13 +57,15 @@ namespace Up
                 AdminButtons.Visibility = Visibility.Collapsed;
             }
 
+        }
+
+        private void LoadFilters()
+        {
             var filterNames = Core.DB.Suppliers.AsNoTracking().OrderBy(x => x.Name).Select(x => x.Name).ToList();
             filterNames.Insert(0, "Все поставщики");
             FilterInput.ItemsSource = filterNames;
             FilterInput.SelectedIndex = 0;
             SortInput.SelectedIndex = 0;
-            ready = true;
-            RefreshProducts();
         }
 
         private void RefreshProducts()
@@ -74,36 +77,13 @@ namespace Up
 
             try
             {
+                // Каталог только читаем. Изменения товара сохраняются отдельно в форме редактирования.
                 var products = Core.DB.Products.AsNoTracking().Include(p => p.Categories).Include(p => p.Manufacturers).Include(p => p.Suppliers).Include(p => p.Units).OrderBy(p => p.Id).ToList();
                 if (Core.CurrentUser != null && (Core.CurrentUser.RoleId == 2 || Core.CurrentUser.RoleId == 3))
                 {
-                    string[] words = SearchInput.Text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                    foreach (string word in words)
-                    {
-                        products = products.Where(p => string.Join(" ", p.Article, p.Name, p.Description, p.Categories.Name, p.Manufacturers.Name, p.Suppliers.Name, p.Units.Name, p.ImagePath).IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
-                    }
-
-                    if (FilterInput.SelectedIndex > 0)
-                    {
-                        string filterName = FilterInput.SelectedItem.ToString();
-                        products = products.Where(p => p.Suppliers.Name == filterName).ToList();
-                    }
-
-                    switch (SortInput.SelectedIndex)
-                    {
-                        case 1:
-                            products = products.OrderBy(p => p.Quantity).ToList();
-                            break;
-                        case 2:
-                            products = products.OrderByDescending(p => p.Quantity).ToList();
-                            break;
-                        case 3:
-                            products = products.OrderBy(p => p.Price).ToList();
-                            break;
-                        case 4:
-                            products = products.OrderByDescending(p => p.Price).ToList();
-                            break;
-                    }
+                    products = SearchProducts(products);
+                    products = FilterProducts(products);
+                    products = SortProducts(products);
                 }
 
                 ProductList.ItemsSource = products;
@@ -121,8 +101,59 @@ namespace Up
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.Message, "Ошибка");
             }
+        }
+
+        private List<Products> SearchProducts(List<Products> products)
+        {
+            string[] words = SearchInput.Text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (string word in words)
+            {
+                products = products.Where(p => GetSearchText(p).IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            }
+            return products;
+        }
+
+        private string GetSearchText(Products product)
+        {
+            return product.Article + " " + product.Name + " " + product.Description + " " + product.Categories.Name + " " + product.Manufacturers.Name + " " + product.Suppliers.Name + " " + product.Units.Name + " " + product.ImagePath;
+        }
+
+        private List<Products> FilterProducts(List<Products> products)
+        {
+            if (FilterInput.SelectedIndex > 0)
+            {
+                string supplier = FilterInput.SelectedItem.ToString();
+                products = products.Where(p => p.Suppliers.Name == supplier).ToList();
+            }
+            return products;
+        }
+
+        private List<Products> SortProducts(List<Products> products)
+        {
+            switch (SortInput.SelectedIndex)
+            {
+                case 1:
+                    products = products.OrderBy(p => p.Quantity).ToList();
+                    break;
+                case 2:
+                    products = products.OrderByDescending(p => p.Quantity).ToList();
+                    break;
+                case 3:
+                    products = products.OrderBy(p => p.Price).ToList();
+                    break;
+                case 4:
+                    products = products.OrderByDescending(p => p.Price).ToList();
+                    break;
+                case 5:
+                    products = products.OrderBy(p => p.Discount).ToList();
+                    break;
+                case 6:
+                    products = products.OrderByDescending(p => p.Discount).ToList();
+                    break;
+            }
+            return products;
         }
 
         private void SearchChanged(object sender, TextChangedEventArgs e)
@@ -148,7 +179,7 @@ namespace Up
                 return;
             }
 
-            NavigationService.Navigate(new ProductEditPage(null));
+            NavigationService.Navigate(new ProductEditPage(0));
         }
 
         private void EditProductClick(object sender, RoutedEventArgs e)
@@ -210,7 +241,14 @@ namespace Up
             Products product = null;
             try
             {
-                product = Core.DB.Products.Find(selected.Id);
+                product = Core.DB.Products.FirstOrDefault(p => p.Id == selected.Id);
+                if (product == null)
+                {
+                    MessageBox.Show("Товар уже удален.", "Информация");
+                    RefreshProducts();
+                    return;
+                }
+
                 Core.DB.Products.Remove(product);
                 Core.DB.SaveChanges();
                 ProductEditPage.RemoveUnusedImage(selected.ImagePath);
@@ -218,12 +256,9 @@ namespace Up
             }
             catch (Exception ex)
             {
-                if (product != null)
-                {
-                    Core.DB.Entry(product).State = EntityState.Detached;
-                }
+                Core.CancelProductChanges(product, false);
 
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.Message, "Ошибка");
             }
         }
 

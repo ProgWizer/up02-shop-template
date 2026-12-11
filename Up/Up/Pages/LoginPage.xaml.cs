@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Data.Entity;
-using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Imaging;
 
 namespace Up
 {
@@ -13,12 +11,6 @@ namespace Up
         public LoginPage()
         {
             InitializeComponent();
-            CompanyTitle.Text = "МирИгрушек";
-            string logo = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "icon.png");
-            if (File.Exists(logo))
-            {
-                LoginLogo.Source = new BitmapImage(new Uri(logo));
-            }
         }
 
         private void LoginClick(object sender, RoutedEventArgs e)
@@ -33,6 +25,7 @@ namespace Up
 
             try
             {
+                // Только читаем пользователя. EF не будет сохранять изменения этого объекта.
                 var user = Core.DB.Users.AsNoTracking().FirstOrDefault(u => u.Login == login);
                 if (user == null || user.Password != password)
                 {
@@ -47,7 +40,7 @@ namespace Up
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.Message, "Ошибка");
             }
         }
 
