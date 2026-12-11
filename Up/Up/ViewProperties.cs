@@ -4,8 +4,11 @@ using System.Linq;
 
 namespace Up
 {
+    // Дополняем класс Products из Model1.tt свойствами для карточки товара.
+    // Эти значения вычисляются в программе и не являются столбцами БД.
     public partial class Products
     {
+        // Итоговая цена после применения скидки.
         public decimal FinalPrice
         {
             get
@@ -18,7 +21,7 @@ namespace Up
         {
             get
             {
-                return string.Format("{0:N2} ₽ / {1}", FinalPrice, Units.Name);
+                return FinalPrice.ToString("N2") + " ₽ / " + Units.Name;
             }
         }
 
@@ -28,12 +31,9 @@ namespace Up
             {
                 if (Discount > 0)
                 {
-                    return string.Format("{0:N2} ₽", Price);
+                    return Price.ToString("N2") + " ₽";
                 }
-                else
-                {
-                    return "";
-                }
+                return "";
             }
         }
 
@@ -41,7 +41,7 @@ namespace Up
         {
             get
             {
-                return string.Format("Скидка {0:0.##}%", Discount);
+                return "Скидка " + Discount.ToString("0.##") + "%";
             }
         }
 
@@ -49,10 +49,11 @@ namespace Up
         {
             get
             {
-                return string.Format("На складе: {0} {1}", Quantity, Units.Name);
+                return "На складе: " + Quantity + " " + Units.Name;
             }
         }
 
+        // Нет товара — голубой фон. Скидка больше 12 % — оранжевый.
         public string CardBackground
         {
             get
@@ -61,17 +62,11 @@ namespace Up
                 {
                     return "#D3D3D3";
                 }
-                else
+                if (Discount > 15)
                 {
-                    if (Discount > 15)
-                    {
-                        return "#483D8B";
-                    }
-                    else
-                    {
-                        return "#FFFFFF";
-                    }
+                    return "#483D8B";
                 }
+                return "#FFFFFF";
             }
         }
 
@@ -83,10 +78,7 @@ namespace Up
                 {
                     return "White";
                 }
-                else
-                {
-                    return "#171321";
-                }
+                return "#171321";
             }
         }
 
@@ -94,34 +86,47 @@ namespace Up
         {
             get
             {
-                return string.Format("Категория: {0}\nПроизводитель: {1} · Поставщик: {2}\n{3}", Categories.Name, Manufacturers.Name, Suppliers.Name, Description);
+                return "Категория: " + Categories.Name + "\nПроизводитель: " + Manufacturers.Name + " · Поставщик: " + Suppliers.Name + "\n" + Description;
             }
         }
 
+        // Если фотография не указана или отсутствует, показываем заглушку.
         public string DisplayImage
         {
             get
             {
-                string path = Path.Combine(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images"), Path.GetFileName(ImagePath ?? ""));
+                string fileName = ImagePath;
+                if (string.IsNullOrWhiteSpace(fileName))
+                {
+                    fileName = "picture.png";
+                }
+                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", Path.GetFileName(fileName));
                 if (File.Exists(path))
                 {
                     return path;
                 }
-                else
-                {
-                    return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "picture.png");
-                }
+                return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "picture.png");
             }
         }
     }
 
+    // Дополняем класс Orders для показа заказа на странице.
     public partial class Orders
     {
         public string Articles
         {
             get
             {
-                return string.Join("; ", OrderItems.OrderBy(i => i.ProductId).Select(i => i.Products.Article + " × " + i.Quantity));
+                string text = "";
+                foreach (var item in OrderItems.OrderBy(i => i.ProductId))
+                {
+                    if (text != "")
+                    {
+                        text += "; ";
+                    }
+                    text += item.Products.Article + " × " + item.Quantity;
+                }
+                return text;
             }
         }
 

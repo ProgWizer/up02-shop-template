@@ -11,29 +11,46 @@ namespace Up
     {
         public OrdersPage()
         {
-            if (Core.CurrentUser == null || Core.CurrentUser.RoleId == 1)
+            InitializeComponent();
+            if (CanViewOrders() == false)
             {
-                throw new InvalidOperationException("Заказы доступны менеджеру и администратору.");
+                return;
             }
 
-            InitializeComponent();
+            LoadUser();
+            RefreshOrders();
+        }
+
+        private bool CanViewOrders()
+        {
+            if (Core.CurrentUser == null || Core.CurrentUser.RoleId == 1)
+            {
+                MessageBox.Show("Заказы доступны менеджеру и администратору.", "Информация");
+                AdminPanel.IsEnabled = false;
+                OrderList.IsEnabled = false;
+                return false;
+            }
+            return true;
+        }
+
+        private void LoadUser()
+        {
             UserLabel.Text = Core.CurrentUser.FullName;
             if (Core.CurrentUser.RoleId != 3)
             {
                 AdminPanel.Visibility = Visibility.Collapsed;
             }
-
-            RefreshOrders();
         }
 
         private void RefreshOrders()
         {
+            // Читаем список без отслеживания, чтобы его просмотр не мешал редактированию.
             OrderList.ItemsSource = Core.DB.Orders.AsNoTracking().Include(o => o.OrderStatuses).Include(o => o.PickupPoints).Include(o => o.OrderItems.Select(i => i.Products)).OrderBy(o => o.Id).ToList();
         }
 
         private void AddClick(object sender, RoutedEventArgs e)
         {
-            EditOrder(null);
+            EditOrder(0);
         }
 
         private void EditClick(object sender, RoutedEventArgs e)
@@ -57,7 +74,7 @@ namespace Up
             }
         }
 
-        private void EditOrder(int? id)
+        private void EditOrder(int id)
         {
             if (Core.CurrentUser == null || Core.CurrentUser.RoleId != 3)
             {
@@ -70,7 +87,7 @@ namespace Up
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.Message, "Ошибка");
             }
         }
 
@@ -96,10 +113,12 @@ namespace Up
             Orders order = null;
             try
             {
-                order = Core.DB.Orders.Find(selected.Id);
+                order = Core.DB.Orders.Include(o => o.OrderItems).FirstOrDefault(o => o.Id == selected.Id);
                 if (order == null)
                 {
-                    throw new InvalidOperationException("Заказ уже удален.");
+                    MessageBox.Show("Заказ уже удален.", "Информация");
+                    RefreshOrders();
+                    return;
                 }
 
                 Core.DB.Orders.Remove(order);
@@ -108,12 +127,10 @@ namespace Up
             }
             catch (Exception ex)
             {
-                if (order != null)
-                {
-                    Core.DB.Entry(order).State = EntityState.Detached;
-                }
+                // После ошибки убираем несохранённые изменения.
+                Core.CancelChanges(order);
 
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.Message, "Ошибка");
             }
         }
 
@@ -122,4 +139,5 @@ namespace Up
             NavigationService.Navigate(new ProductsPage());
         }
     }
+
 }
