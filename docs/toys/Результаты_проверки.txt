@@ -1,0 +1,4 @@
+PASS: startup, invalid credentials, all three logins, logout, guest and navigation history
+PASS: catalog roles, current user, logo, search, combined filter and all six sorts
+PASS: product create/edit, image resizing/replacement, failed save cleanup, retry and deletion
+PASS: actual SaveOrder method; create, update, add, remove, repeated save, atomic rollback, retry and shared-context isolation
