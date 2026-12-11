@@ -1,0 +1,15 @@
+﻿Обработано 800 страниц для базы данных "UP02_Toys", файл "UP02_Toys" для файла 1.
+
+Обработано 1 страниц для базы данных "UP02_Toys", файл "UP02_Toys_log" для файла 1.
+
+BACKUP DATABASE успешно обработал 801 страниц за 0.123 секунд (50.824 MБ/сек).
+
+Резервный набор данных для файла 1 правильный.
+Обработано 800 страниц для базы данных "UP02_DocsCheck_6a3acf5e23914dc09ae2593fb9299642", файл "UP02_Toys" для файла 1.
+
+Обработано 1 страниц для базы данных "UP02_DocsCheck_6a3acf5e23914dc09ae2593fb9299642", файл "UP02_Toys_log" для файла 1.
+
+RESTORE DATABASE успешно обработал 801 страниц за 0.067 секунд (93.305 MБ/сек).
+PASS: all 11 application tables match in both directions; saved diagrams match by SHA256; restored database passes CHECKDB.
+
+SHA256 BAK: 6B09430144C9B20057FCDF943544649C3BC126ADF156958635EA37F4AE7478A0
